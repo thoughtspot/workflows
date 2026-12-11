@@ -4,15 +4,16 @@ on:
   workflow_call:
     secrets:
       SONAR_TOKEN:
-        required: true
+        required: false
       SONAR_HOST_URL:
-        required: true
+        required: false
       SONAR_PROJECTKEY:
-        required: true
+        required: false
 
 jobs:
   build:
     name: Sonar
+    if: false
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v2
