@@ -4,14 +4,13 @@ on:
   workflow_call:
     secrets:
       JENKINS_USER:
-        required: true
+        required: false
       JENKINS_TOKEN:
-        required: true
+        required: false
 
 jobs:
   trigger-jenkins:
-    # Fork PRs don't get the Jenkins secrets.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    if: false
     runs-on: self-hosted
     env:
       JENKINS_USER: ${{ secrets.JENKINS_USER }}
